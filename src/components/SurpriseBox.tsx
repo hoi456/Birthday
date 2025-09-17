@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Gift, Heart, Music, Sparkles } from 'lucide-react';
+import { Gift, Heart, Music, Sparkles, MessageCircle } from 'lucide-react';
 
 const SurpriseBox = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -225,18 +225,17 @@ const SurpriseBox = () => {
                   Happy Birthday! 🎂
                 </h4>
                 <p className="text-purple-600 text-lg leading-relaxed mb-8">
-                 Sorry, I know ah video pelli video unattu koncham ekkuva undi kani I limited resources ra, Adhi kuda koncham atu itu ga undi but it is made out of loveeeee.</p>
-                {/* Video Surprise */}
+                 Send me a DM and I'll send you a video
+                </p>
+                {/* WhatsApp Message Icon */}
                 <div className="flex justify-center mb-8">
-                  <video
-                    src="ashu_divulu.mp4"
-                    controls
-                    autoPlay
-                    loop
-                    className="rounded-xl shadow-lg max-w-full w-[400px] h-auto bg-black"
+                  <button
+                    onClick={() => window.open('https://wa.me/917013056007', '_blank')}
+                    className="bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-lg flex items-center justify-center transition duration-300"
+                    aria-label="Message on WhatsApp"
                   >
-                    Sorry, your browser does not support embedded videos.
-                  </video>
+                    <MessageCircle className="w-8 h-8" />
+                  </button>
                 </div>
               </motion.div>
 
