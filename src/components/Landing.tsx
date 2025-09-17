@@ -1,37 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
 
 const Landing = () => {
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0
-  });
-
-  // Function to get time left until next 12:00 AM
-  const getTimeLeftToMidnight = () => {
-    const now = new Date();
-    const nextMidnight = new Date(now);
-    nextMidnight.setHours(24, 0, 0, 0); // set to next 12:00 AM
-    const difference = nextMidnight.getTime() - now.getTime();
-    return {
-      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-      hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-      minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
-      seconds: Math.floor((difference % (1000 * 60)) / 1000)
-    };
-  };
-
-  useEffect(() => {
-    setTimeLeft(getTimeLeftToMidnight());
-    const timer = setInterval(() => {
-      setTimeLeft(getTimeLeftToMidnight());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
   const heartVariants = {
     animate: {
       y: [0, -20, 0],
@@ -108,14 +79,14 @@ const Landing = () => {
             Countdown to Your Special Day
           </h3>
           <div className="grid grid-cols-4 gap-4 text-center">
-            {Object.entries(timeLeft).map(([unit, value]) => (
+            {['days', 'hours', 'minutes', 'seconds'].map((unit) => (
               <motion.div
                 key={unit}
                 className="bg-gradient-to-b from-pink-400 to-purple-500 text-white rounded-lg p-3"
                 whileHover={{ scale: 1.05 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                <div className="text-2xl font-bold">{value}</div>
+                <div className="text-2xl font-bold">00</div>
                 <div className="text-sm capitalize">{unit}</div>
               </motion.div>
             ))}
